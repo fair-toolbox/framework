@@ -2,4 +2,8 @@
 title: maturity model 
 ---
 
-Coming soon; Information about the maturity model.
+The TDCC-LSH FAIR tool framework project has developed a multi-modal maturity model for assessing and improving research software in the life sciences and health. The model aggregates 29 indicators across six complementary dimensions: compatibility, FAIRness, maintainability, scientific impact, security, and sustainability. Evidence is collected automatically from public software repositories, the scientific literature, software registries such as bio.tools, and other metadata sources. The model is implemented as an open-source Python package, with transparent and configurable weights, enabling reproducible and scalable assessment of thousands of research software tools.
+
+The primary purpose of the maturity model is not to *rank* software tools, but to identify opportunities for improvement and guide targeted support for software developers. The maturity model also supports research infrastructures in identifying tools and services suitable for onboarding to software catalogues, national compute infrastructures, and service delivery plans. By translating FAIR and sustainable software principles into concrete, actionable indicators, the model provides a practical framework for improving research software and monitoring its maturity over time.
+
+The model and assessment pipeline are available on *[GitHub](https://github.com/fair-toolbox/multi-modal-maturity-model)*.
