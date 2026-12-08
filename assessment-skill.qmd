@@ -1,0 +1,105 @@
+---
+title: "AI-assisted FAIR assessment"
+subtitle: "Check your tool against the checklist with your own AI agent"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+---
+
+::: {.callout-warning}
+## Preview: work in progress
+This skill and this page are a preview. The procedure, scoring and report format may still change, and results can differ between runs and agents. Please share your experiences and problems in the [framework repository](https://github.com/fair-toolbox/framework/issues).
+:::
+
+::: {.page-intro}
+The [checklist](checklist.qmd) is a quick self-assessment. For a thorough one, we provide an **agent skill**: a set of instructions that teaches an AI agent to inspect your repositories against every checklist item and write a report with evidence, a score per topic, and concrete steps to improve. It is the same procedure we use for the assessments we run ourselves, so your report is directly comparable with ours.
+:::
+
+```{=html}
+<p>
+  <a class="btn btn-primary" href="downloads/fair-assessment.zip" download>Download the skill (.zip)</a>
+  <a class="btn btn-outline-secondary" href="skills/fair-assessment/SKILL.md">View SKILL.md</a>
+</p>
+```
+
+## What you get
+
+A Markdown report, `FAIR-assessment-<tool>-<date>.md`, with these sections:
+
+1. **Scope and method**: which repositories and commits were assessed, and which version of the checklist.
+2. **Score per topic**: Pass, Partial, Fail and N/A counts for each of the ten topics.
+3. **Top improvements**: the 5 to 7 changes with the most impact, each with what was found, why it matters, and numbered fix steps with ready-to-use snippets (for example a `CITATION.cff` or a CI workflow).
+4. **Checklist**: every item with its status, the evidence (file, line, URL), and a recommendation that links to the relevant topic page.
+5. **Open questions** and **Limitations and sources**.
+
+Each item is scored as follows:
+
+| Status | Meaning |
+|---|---|
+| Pass | Fully met, with evidence |
+| Partial | Met for some components or only in part, or present but outdated |
+| Fail | Not met |
+| N/A | Does not apply to this tool (for example: no GUI), with the reason |
+
+If a tool has several repositories, an item only passes when it holds for all of them.
+
+## What you need
+
+- An AI agent that supports **agent skills** (`SKILL.md` files), such as Claude Code or Claude.ai. Other agents work too; see [Other agents](#other-agents).
+- The agent must be able to **use a shell and reach the internet**: it fetches the latest checklist from this site's repository and clones or queries your repositories with `git`, `curl` or `gh`.
+- Access to your code. Public repositories work out of the box. For a private repository, run the agent inside a local checkout or make sure it has credentials for your Git host.
+
+## Install
+
+### Claude Code
+
+Unzip the download into your skills folder, so that the file ends up at `~/.claude/skills/fair-assessment/SKILL.md`:
+
+```bash
+mkdir -p ~/.claude/skills
+unzip fair-assessment.zip -d ~/.claude/skills/
+```
+
+To share it with everyone working on a project, unzip it into the project's `.claude/skills/` folder instead and commit it. Start a new Claude Code session afterwards; the skill then shows up in `/skills`.
+
+### Claude.ai and Claude Desktop
+
+1. Open **Settings → Capabilities** and make sure code execution is enabled. Allow network access to `github.com`, `api.github.com` and `raw.githubusercontent.com` (and your own Git host, if different).
+2. Under **Skills**, choose **Upload skill** and select `fair-assessment.zip` as downloaded (do not unzip it).
+3. Turn the skill on.
+
+Menu names in Claude.ai change from time to time; if you cannot find them, search the Claude help center for "skills".
+
+### Other agents
+
+Many coding agents read the same `SKILL.md` format. Unzip the download into the folder where your agent looks for skills (see its documentation). If your agent has no skill support, give it the contents of `SKILL.md` as instructions at the start of the conversation, or attach the file and ask it to follow it.
+
+## Use
+
+Ask your agent for an assessment and give it the links to your code. For example:
+
+> Run a FAIR assessment of **MyTool**, a Python package that converts plate-reader output to tidy tables. Code: https://github.com/example/mytool. Docs: https://mytool.readthedocs.io. Data: https://doi.org/10.5281/zenodo.0000000.
+
+If you run the agent inside your tool's repository, "Run a FAIR assessment of this repository" is enough. The agent asks for anything that is missing (tool name, all repositories, live deployment, data DOI, your name for the byline) before it starts.
+
+An assessment takes several minutes, depending on the size of the project. When it is done, the agent tells you where it saved the report and summarises the scores and the top three findings.
+
+::: {.callout-tip}
+## Tips
+
+- **List every repository.** If your tool has a separate front end, pipeline or library, include all of them; otherwise items are scored on part of the tool only.
+- **Re-run after changes.** The report pins the commits it looked at, so a second run shows what you improved.
+- **Ask follow-up questions.** The agent still has the context: ask it to explain a finding, or to make one of the fixes in your repository.
+:::
+
+## Good to know
+
+- **It is a static review.** The agent reads code, configuration, CI files and documentation. It does not install or run your software unless you ask it to.
+- **Check the result.** The report is written by an AI agent and can contain mistakes, such as a file it missed or an item it misread. Review it before you share it or act on it, and correct anything that is wrong.
+- **Mind what you share.** The agent sends your code and its findings to the AI provider you use. For unpublished or sensitive code, check that this is allowed under your institution's policies.
+- **The checklist is always current.** The skill fetches the checklist from this site's repository on every run, and records which version it used.
+
+## Feedback
+
+Found a wrong score, a confusing recommendation, or a way to improve the skill? Open an issue or pull request in the [framework repository](https://github.com/fair-toolbox/framework). The skill's source is [`skills/fair-assessment/SKILL.md`](https://github.com/fair-toolbox/framework/blob/main/skills/fair-assessment/SKILL.md).

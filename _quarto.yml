@@ -1,5 +1,11 @@
 project:
   type: website
+  render:
+    - "*.qmd"
+    - "!skills/"
+  resources:
+    - skills/
+  post-render: scripts/package-skills.py
 
 title: "TDCC Fairtools Framework" # change me
 theme: code-cafe.scss
@@ -48,5 +54,9 @@ website:
             href: activities/4Galaxy_hackathon.qmd
 
       - text: checklist
-        href: checklist.qmd
+        menu:
+          - text: the checklist
+            href: checklist.qmd
+          - text: AI-assisted assessment
+            href: assessment-skill.qmd
 
