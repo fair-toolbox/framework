@@ -7,6 +7,11 @@ format:
     toc-depth: 2
 ---
 
+::: {.callout-tip}
+## Want a full report instead?
+Use the [FAIR assessment skill](assessment-skill.qmd) with your own AI agent to check a tool against every item below and get a report with evidence and fix steps.
+:::
+
 ## 1. [Repositories, registries & archiving](topics/1repositories.qmd)
 
 - [ ] Source code is in a public repository (GitHub/GitLab)
